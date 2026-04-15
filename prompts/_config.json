@@ -1,0 +1,20 @@
+{
+  "version": "2.0",
+  "active_prompts": [
+    "technical_analysis",
+    "announcement_check",
+    "concall_comparison",
+    "policy_impact"
+  ],
+  "synthesizer": "synthesizer",
+  "default_model": "us.anthropic.claude-3-7-sonnet-20250219-v1:0",
+  "prompt_overrides": {
+    "technical_analysis": {
+      "model": "us.anthropic.claude-3-5-haiku-20241022-v1:0"
+    },
+    "announcement_check": {
+      "model": "us.anthropic.claude-3-5-haiku-20241022-v1:0"
+    }
+  },
+  "context_extraction_model": "us.anthropic.claude-3-5-haiku-20241022-v1:0"
+}

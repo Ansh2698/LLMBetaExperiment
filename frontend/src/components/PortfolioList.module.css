@@ -1,0 +1,70 @@
+.wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  min-width: 480px;
+}
+
+.table th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  background: #fafafa;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #777;
+  border-bottom: 1px solid #eee;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 0.9rem;
+}
+
+.symbol {
+  font-weight: 600;
+}
+
+.badge {
+  font-size: 0.75rem;
+  background: #e8f0fe;
+  color: #3367d6;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.remove {
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  color: #c00;
+  font-size: 0.8rem;
+}
+
+.remove:hover {
+  background: #fee;
+  border-color: #c00;
+}
+
+.msg {
+  color: #777;
+  text-align: center;
+  padding: 2rem;
+}
+
+@media (max-width: 640px) {
+  .table { min-width: 400px; }
+  .table th, .table td { padding: 0.5rem 0.6rem; font-size: 0.82rem; }
+}

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+cdk.out/
+*.js.map
+*.d.ts
+.env
+.DS_Store
+__pycache__/
+*.pyc
+backend/layers/common/python/
+.idea/
+.venv/
+frontend/.env
+infra/cdk-outputs.json
+package-lock.json
+frontend/package-lock.json
+infra/package-lock.json

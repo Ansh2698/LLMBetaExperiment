@@ -1,0 +1,289 @@
+/* ─── Overlay & Panel ─── */
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.15s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.panel {
+  background: #fff;
+  border-radius: 16px;
+  width: 92%; max-width: 720px; max-height: 88vh;
+  overflow-y: auto;
+  padding: 1.5rem;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+  animation: slideUp 0.2s ease;
+}
+.panel::-webkit-scrollbar { width: 6px; }
+.panel::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+/* ─── Header ─── */
+.header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 1rem; padding-bottom: 0.75rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+.headerLeft { display: flex; align-items: center; gap: 0.6rem; }
+.title { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; color: #0f172a; }
+.close {
+  background: #f1f5f9; border: none; width: 32px; height: 32px;
+  border-radius: 8px; font-size: 1.2rem; cursor: pointer; color: #64748b;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.close:hover { background: #e2e8f0; color: #334155; }
+
+.badge {
+  display: inline-flex; align-items: center;
+  font-size: 0.62rem; padding: 0.2rem 0.6rem;
+  border-radius: 20px; text-transform: uppercase;
+  font-weight: 700; color: #fff; letter-spacing: 0.06em;
+}
+.red { background: linear-gradient(135deg, #ef4444, #dc2626); }
+.yellow { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.green { background: linear-gradient(135deg, #22c55e, #16a34a); }
+.confidence { font-size: 0.7rem; color: #94a3b8; font-weight: 500; }
+
+/* ─── Verdict ─── */
+.verdict {
+  padding: 1rem 1.1rem; border-radius: 12px;
+  margin-bottom: 1rem; border-left: 4px solid #ccc;
+}
+.verdict_red { background: linear-gradient(135deg, #fef2f2, #fee2e2); border-left-color: #ef4444; }
+.verdict_yellow { background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left-color: #f59e0b; }
+.verdict_green { background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-left-color: #22c55e; }
+.verdictHeader { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
+.verdictIcon { font-size: 1.1rem; }
+.verdictDecision { font-size: 1rem; font-weight: 700; color: #0f172a; letter-spacing: -0.01em; }
+.verdictScore { font-size: 0.75rem; color: #64748b; font-weight: 500; margin-left: auto; }
+.verdictText { margin: 0; font-size: 0.85rem; color: #334155; line-height: 1.6; font-weight: 500; }
+.reasoningText { font-size: 0.78rem; color: #64748b; margin: 0.4rem 0 0; font-style: italic; line-height: 1.5; }
+
+/* ─── Collapsible Sections ─── */
+.collapsible {
+  border: 1px solid #e2e8f0; border-radius: 10px;
+  margin-bottom: 0.6rem; overflow: hidden;
+  transition: border-color 0.15s;
+}
+.collapsibleOpen { border-color: #cbd5e1; }
+.collapsibleHeader {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; padding: 0.7rem 0.9rem;
+  background: #f8fafc; border: none; cursor: pointer;
+  font-family: inherit; font-size: 0.85rem; font-weight: 600; color: #334155;
+  transition: background 0.15s;
+}
+.collapsibleHeader:hover { background: #f1f5f9; }
+.collapsibleTitle { display: flex; align-items: center; gap: 0.45rem; }
+.collapsibleIcon { font-size: 0.95rem; }
+.collapsibleRight { display: flex; align-items: center; gap: 0.5rem; }
+.chevron {
+  font-size: 1.1rem; color: #94a3b8; font-weight: 400;
+  transition: transform 0.2s ease; display: inline-block;
+}
+.chevronOpen { transform: rotate(90deg); }
+.collapsibleBody { padding: 0.8rem 0.9rem; border-top: 1px solid #f1f5f9; }
+
+/* ─── Mini Badge (inside collapsible headers) ─── */
+.miniBadge {
+  font-size: 0.58rem; padding: 0.12rem 0.4rem;
+  border-radius: 12px; text-transform: uppercase;
+  font-weight: 700; color: #fff; letter-spacing: 0.04em;
+}
+
+/* ─── Conflict Box ─── */
+.conflictBox {
+  background: linear-gradient(135deg, #fff7ed, #ffedd5);
+  border-left: 3px solid #f97316;
+  padding: 0.6rem 0.8rem; border-radius: 8px;
+  font-size: 0.82rem; color: #9a3412;
+  margin-bottom: 0.8rem; font-weight: 500; line-height: 1.5;
+}
+
+/* ─── Key Signals ─── */
+.keySignals { margin-bottom: 0.8rem; }
+
+/* ─── Label-Value ─── */
+.lv {
+  display: flex; gap: 0.6rem; padding: 0.35rem 0;
+  border-bottom: 1px solid #f8fafc; font-size: 0.82rem; color: #475569;
+  align-items: baseline;
+}
+.lvLabel { font-weight: 600; min-width: 100px; flex-shrink: 0; font-size: 0.75rem; color: #64748b; text-transform: capitalize; }
+.lvValue { line-height: 1.5; }
+.positive { color: #16a34a; }
+.negative { color: #dc2626; }
+
+/* ─── Tech Grid ─── */
+.techGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.5rem; }
+.techItem {
+  display: flex; flex-direction: column;
+  background: #f8fafc; padding: 0.5rem 0.6rem; border-radius: 8px;
+  transition: background 0.15s;
+}
+.techItem:hover { background: #f1f5f9; }
+.techLabel { font-size: 0.62rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+.techValue { font-size: 0.88rem; font-weight: 700; color: #1e293b; margin-top: 0.15rem; }
+.stageBadge {
+  background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+  padding: 0.15rem 0.5rem; border-radius: 6px;
+  font-size: 0.75rem; font-weight: 700; color: #4338ca;
+  display: inline-block; margin-top: 0.15rem;
+}
+.valGrid {
+  display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem;
+  margin-top: 0.6rem; font-size: 0.78rem; color: #64748b;
+  padding-top: 0.5rem; border-top: 1px solid #f1f5f9;
+}
+
+/* ─── Score Grid ─── */
+.scoreGrid { display: flex; flex-direction: column; gap: 0.6rem; }
+.scoreRow { display: flex; flex-direction: column; gap: 0.2rem; }
+.scoreHeader { display: flex; justify-content: space-between; align-items: center; }
+.scoreLabel { font-size: 0.78rem; font-weight: 600; color: #475569; text-transform: capitalize; }
+.scoreValue { font-size: 0.82rem; font-weight: 700; }
+.scoreBarTrack { height: 4px; background: #f1f5f9; border-radius: 2px; overflow: hidden; }
+.scoreBarFill { height: 100%; border-radius: 2px; transition: width 0.3s ease; }
+.scoreBarPositive { background: linear-gradient(90deg, #86efac, #22c55e); }
+.scoreBarNegative { background: linear-gradient(90deg, #fca5a5, #ef4444); }
+.scoreReason { font-size: 0.7rem; color: #94a3b8; line-height: 1.4; }
+
+/* ─── Thesis ─── */
+.thesisText { margin: 0; font-size: 0.85rem; line-height: 1.7; color: #334155; }
+
+/* ─── Prompt Content ─── */
+.promptSummary { margin: 0 0 0.5rem; font-size: 0.82rem; color: #475569; line-height: 1.6; }
+
+/* ─── Detail Blocks ─── */
+.detailBlock { margin: 0.6rem 0; padding: 0.5rem 0; }
+.detailBlock .lv { border-bottom-color: #f8fafc; padding: 0.25rem 0; font-size: 0.8rem; }
+.detailBlock .lvLabel { min-width: 110px; font-size: 0.73rem; }
+.detailBlockLabel { font-size: 0.78rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.3rem; }
+.rationale { font-size: 0.78rem; color: #64748b; font-style: italic; margin: 0.3rem 0 0.5rem; line-height: 1.5; }
+
+/* ─── Flag Blocks (red flags, legal) ─── */
+.flagBlock {
+  margin: 0.6rem 0; padding: 0.6rem 0.7rem;
+  background: #fef2f2; border-radius: 8px; border-left: 3px solid #fca5a5;
+}
+.flagLabel { font-size: 0.78rem; font-weight: 700; color: #991b1b; display: block; margin-bottom: 0.3rem; }
+
+/* ─── Events ─── */
+.eventItem {
+  display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.4rem 0;
+  border-bottom: 1px solid #f8fafc; font-size: 0.78rem; color: #475569; align-items: baseline;
+}
+.eventType {
+  font-weight: 700; font-size: 0.65rem; color: #6366f1;
+  background: #eef2ff; padding: 0.12rem 0.4rem; border-radius: 4px;
+  text-transform: capitalize; flex-shrink: 0;
+}
+.eventDesc { flex: 1; line-height: 1.4; }
+.eventMeta { font-size: 0.68rem; color: #94a3b8; margin-left: auto; font-weight: 500; }
+
+/* ─── Lists ─── */
+.detailList { margin: 0.3rem 0 0; padding-left: 1.2rem; font-size: 0.8rem; color: #475569; line-height: 1.6; }
+.detailList li { margin-bottom: 0.2rem; }
+.detailList li::marker { color: #cbd5e1; }
+
+/* ─── Data Bar ─── */
+.dataBar {
+  display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap;
+  padding: 0.5rem 0.7rem; background: #fffbeb; border-radius: 8px;
+  margin-bottom: 0.8rem; font-size: 0.73rem; border: 1px solid #fef3c7;
+}
+.dataOk { color: #16a34a; font-weight: 500; }
+.dataMissing { color: #dc2626; font-weight: 600; }
+.dataNote { font-size: 0.73rem; color: #94a3b8; margin: 0.5rem 0; font-style: italic; }
+
+/* ─── Actions ─── */
+.actions {
+  display: flex; gap: 0.5rem; margin-top: 1.2rem;
+  padding-top: 1rem; border-top: 1px solid #f1f5f9; flex-wrap: wrap;
+}
+
+/* ─── Signal Row (legacy compat) ─── */
+.signalRow { display: flex; gap: 0.5rem; padding: 0.3rem 0; font-size: 0.82rem; align-items: baseline; }
+.signalLabel { font-weight: 600; min-width: 100px; color: #64748b; text-transform: capitalize; }
+
+/* ─── Profile Table ─── */
+.profileTable {
+  width: 100%; font-size: 0.73rem; border-collapse: collapse; margin-top: 0.4rem;
+  border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;
+}
+.profileTable th {
+  text-align: right; padding: 0.35rem 0.5rem; color: #64748b;
+  background: #f8fafc; font-weight: 600; font-size: 0.65rem;
+  text-transform: uppercase; letter-spacing: 0.03em;
+  border-bottom: 1px solid #e2e8f0;
+}
+.profileTable th:first-child { text-align: left; }
+.profileTable td {
+  text-align: right; padding: 0.35rem 0.5rem; color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+}
+.profileTable td:first-child { text-align: left; font-weight: 600; color: #475569; }
+.profileTable tr:last-child td { border-bottom: none; }
+.profileTable tr:hover td { background: #f8fafc; }
+
+.segmentItem {
+  display: flex; align-items: baseline; gap: 0.4rem;
+  padding: 0.3rem 0; font-size: 0.8rem; color: #475569;
+  border-bottom: 1px solid #f8fafc;
+}
+.segmentName { font-weight: 700; color: #334155; }
+.segmentShare { font-size: 0.7rem; color: #6366f1; background: #eef2ff; padding: 0.1rem 0.4rem; border-radius: 4px; font-weight: 600; }
+.segmentNotes { font-size: 0.73rem; color: #94a3b8; }
+
+.thesisBox {
+  background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+  border-left: 3px solid #22c55e; border-radius: 8px;
+  padding: 0.6rem 0.8rem; margin: 0.5rem 0;
+  font-size: 0.82rem; color: #166534; line-height: 1.6;
+}
+
+.guidanceGrid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.3rem;
+}
+.guidanceCard {
+  background: #f8fafc; border-radius: 8px; padding: 0.5rem 0.6rem;
+  border: 1px solid #e2e8f0;
+}
+.guidanceCardTitle {
+  font-size: 0.65rem; font-weight: 700; color: #6366f1;
+  text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.3rem;
+}
+.guidanceRow { font-size: 0.78rem; color: #475569; line-height: 1.5; }
+.guidanceRow strong { color: #334155; }
+
+/* ─── Mobile ─── */
+@media (max-width: 640px) {
+  .panel { width: 100%; max-height: 100vh; border-radius: 16px 16px 0 0; padding: 1rem; }
+  .overlay { align-items: flex-end; }
+  .title { font-size: 1.1rem; }
+  .techGrid { grid-template-columns: repeat(2, 1fr); }
+  .techItem { padding: 0.4rem 0.5rem; }
+  .techLabel { font-size: 0.58rem; }
+  .techValue { font-size: 0.8rem; }
+  .lv { font-size: 0.78rem; }
+  .lvLabel { min-width: 80px; font-size: 0.7rem; }
+  .verdictText { font-size: 0.82rem; }
+  .thesisText { font-size: 0.8rem; }
+  .collapsibleHeader { padding: 0.6rem 0.7rem; font-size: 0.82rem; }
+  .collapsibleBody { padding: 0.6rem 0.7rem; }
+  .promptSummary { font-size: 0.78rem; }
+  .detailBlock .lv { font-size: 0.75rem; }
+  .detailBlock .lvLabel { min-width: 90px; font-size: 0.68rem; }
+  .eventItem { font-size: 0.72rem; }
+  .detailList { font-size: 0.75rem; }
+  .valGrid { font-size: 0.72rem; }
+  .actions { flex-direction: column; }
+  .guidanceGrid { grid-template-columns: 1fr; }
+  .profileTable { font-size: 0.65rem; }
+  .profileTable th, .profileTable td { padding: 0.25rem 0.35rem; }
+}

@@ -1,0 +1,112 @@
+.card {
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  cursor: pointer;
+  border-left: 5px solid #ccc;
+  background: #fff;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  opacity: 0.04;
+  transform: translate(30%, -30%);
+}
+.card:hover {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
+.card:active { transform: translateY(0); }
+
+.red { border-left-color: #ef4444; }
+.red::before { background: #ef4444; }
+.yellow { border-left-color: #f59e0b; }
+.yellow::before { background: #f59e0b; }
+.green { border-left-color: #22c55e; }
+.green::before { background: #22c55e; }
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.symbol {
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  color: #1a1a2e;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.62rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 20px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.06em;
+}
+.badge.red { background: linear-gradient(135deg, #ef4444, #dc2626); }
+.badge.yellow { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+.badge.green { background: linear-gradient(135deg, #22c55e, #16a34a); }
+
+.techRow {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.73rem;
+  color: #64748b;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.above { color: #16a34a; font-weight: 600; }
+.below { color: #ef4444; font-weight: 600; }
+.stage {
+  background: #f1f5f9;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.65rem;
+  color: #475569;
+}
+
+.action {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #334155;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.keyLine {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.6rem;
+  font-size: 0.73rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #f1f5f9;
+}
+.catalyst { color: #16a34a; font-weight: 500; }
+.risk { color: #dc2626; font-weight: 500; }
+
+.dataWarning {
+  margin-top: 0.4rem;
+  font-size: 0.68rem;
+  color: #ea580c;
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .card { padding: 0.8rem; }
+  .symbol { font-size: 0.95rem; }
+  .action { font-size: 0.78rem; }
+  .keyLine { font-size: 0.68rem; }
+}

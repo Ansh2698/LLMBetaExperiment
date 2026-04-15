@@ -1,0 +1,6 @@
+{
+  "name": "stock-master",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NSE stock monitoring dashboard with AI-powered analysis"
+}

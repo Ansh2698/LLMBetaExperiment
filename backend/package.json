@@ -1,0 +1,6 @@
+{
+  "name": "stock-master-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stock Master Lambda functions"
+}
